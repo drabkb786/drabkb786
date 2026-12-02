@@ -20,7 +20,7 @@
 
 <a href="https://github.com/drabkb786/Nooteen-"><img src="./assets/repo-Nooteen-.svg" width="410" alt="Nooteen+. Android digital wellbeing and recovery tools. Public testing version."></a>
 <a href="https://github.com/drabkb786/connect-github"><img src="./assets/repo-connect-github.svg" width="410" alt="connect-github. Public GitHub project."></a>
-<a href="https://github.com/drabkb786/drabkb786.github.io"><img src="./assets/repo-drabkb786.github.io.svg" width="410" alt="drabkb786.github.io. Public GitHub Pages repository."></a>
+<a href="https://github.com/drabkb786/drabkb786.github.io"><img src="./assets/repo-drabkb786.github.io.svg" width="410" alt="drabkb786.github.io. Public GitHub project."></a>
 <a href="https://github.com/drabkb786/nowayxaqeel"><img src="./assets/repo-nowayxaqeel.svg" width="410" alt="nowayxaqeel. Public GitHub project."></a>
 
 [View all public repositories](https://github.com/drabkb786?tab=repositories&type=public)
