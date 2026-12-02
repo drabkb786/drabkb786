@@ -191,7 +191,6 @@ def statistics(snapshot):
         (sum(day["count"] for day in days), "CONTRIBUTIONS"),
         (sum(day["count"] > 0 for day in days), "ACTIVE DAYS"),
         (longest, "LONGEST STREAK"),
-        (snapshot["public_repos"], "PUBLIC REPOS"),
     ]
 
 
@@ -199,13 +198,13 @@ def activity(snapshot, mobile=False):
     width, height = (460, 257) if mobile else (920, 163)
     out = [text(26, 32, "LAST 12 MONTHS", 12, MUTED, 500)]
     for i, (number, label) in enumerate(statistics(snapshot)):
-        x = 28 + (i % 2) * 220 if mobile else 28 + i * 224
+        x = 28 + (i % 2) * 220 if mobile else 28 + i * 300
         y = 84 + (i // 2) * 91 if mobile else 83
         out += [
             text(x, y, f"{number:,}", 32, GREEN if i < 2 else INK, 700),
             text(x, y + 26, label, 11.5, MUTED),
         ]
-    note = "Longest streak in the displayed period. Repos are public."
+    note = "Longest streak in the displayed period."
     out.append(text(26, height - 14, "Refreshed " + snapshot["refreshed_date"], 11.5, MUTED))
     return svg(width, height, "GitHub activity. " + ". ".join(
         f"{v:,} {k.lower()}" for v, k in statistics(snapshot)
@@ -421,7 +420,7 @@ def render_readme(profile):
 
         <picture>
           <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
-          <img src="./assets/activity.svg" width="920" alt="GitHub contribution totals, active days, longest streak and public repository count. Refreshed daily.">
+          <img src="./assets/activity.svg" width="920" alt="GitHub contribution totals, active days, longest streak. Refreshed daily.">
         </picture>
 
         <picture>
