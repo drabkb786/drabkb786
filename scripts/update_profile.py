@@ -444,16 +444,26 @@ def render_readme(profile):
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--offline", action="store_true", help="Use the last successful snapshot")
+    args.add_argument("--activity-only", action="store_true", help="Refresh only contribution cards and snapshot")
     options = args.parse_args()
     profile = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
     validate(profile)
     snapshot_file = ROOT / "data/public-github.json"
     snapshot = (json.loads(snapshot_file.read_text(encoding="utf-8"))
                 if options.offline else fetch_snapshot(profile))
-    cards = build(profile, snapshot)
+    cards = ({"activity.svg": activity(snapshot), "activity-mobile.svg": activity(snapshot, True),
+              "calendar.svg": calendar(snapshot), "calendar-mobile.svg": calendar(snapshot, True)}
+             if options.activity_only else build(profile, snapshot))
     for name, content in cards.items():
         atomic_write(ROOT / "assets" / name, content)
-    atomic_write(ROOT / 'README.md', render_readme(profile))
+    if not options.activity_only:
+        readme = render_readme(profile)
+        previous = (ROOT / 'README.md').read_text(encoding='utf-8') if (ROOT / 'README.md').exists() else ''
+        for block, before in [('latest-public', '## Tools I work with'), ('repo-overview', '<picture>\n  <source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg">')]:
+            match = re.search(rf'<!-- {block}:start -->.*?<!-- {block}:end -->', previous, re.S)
+            if match:
+                readme = readme.replace(before, match.group() + '\n\n' + before, 1)
+        atomic_write(ROOT / 'README.md', readme)
     if not options.offline:
         atomic_write(snapshot_file, json.dumps(snapshot, indent=2) + "\n")
     print(f"Built {len(cards)} cards for @{profile['username']}. "

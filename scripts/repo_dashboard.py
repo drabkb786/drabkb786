@@ -55,7 +55,7 @@ def project_card(repo):
 def overview(public, saved, fresh, today, mobile=False):
     width, height = (460,206) if mobile else (920,160)
     values = [(public,"PUBLIC REPOS",GREEN), (saved.get("private"),"PRIVATE REPOS",PURPLE),
-              (saved.get("total"),"TOTAL REPOS",CYAN)]
+              ((public + saved["private"]) if saved.get("private") is not None else None,"TOTAL REPOS",CYAN)]
     out = [text(26,31,"REPOSITORY OVERVIEW",12,MUTED,500)]
     for i,(number,label,color) in enumerate(values):
         x=28+i*(145 if mobile else 300)
@@ -63,7 +63,7 @@ def overview(public, saved, fresh, today, mobile=False):
                 text(x,112,label,10 if mobile else 12,MUTED)]
     out.append(text(26,height-35,"Public refreshed: "+today,11.5,MUTED))
     note = ("Private and total refreshed: "+today if fresh else
-            "Private/total snapshot: "+saved.get("as_of","unavailable")+" (not live)")
+            "Private count snapshot: "+saved.get("as_of","unavailable")+" (total estimated)")
     out.append(text(26,height-17,note,11,MUTED))
     return svg(width,height,"Public, private and total repository counts. "+note,out)
 
@@ -98,10 +98,10 @@ def main():
         except (OSError,ValueError,KeyError):
             print("::warning::Private repository refresh failed; retaining last snapshot. Verify token permissions.")
     else:
-        print("::warning::PROFILE_REPO_TOKEN missing; public counts refresh, private and total remain dated snapshots.")
+        print("::warning::PROFILE_REPO_TOKEN missing; public counts refresh; private count remains a dated snapshot and total is estimated.")
     for mobile in (False,True):
         atomic_write(ROOT/"assets"/("repository-overview-mobile.svg" if mobile else "repository-overview.svg"),overview(public_count,saved,fresh,today,mobile))
-    candidates=sorted((r for r in public_repos if r["name"] not in PINNED and not r.get("fork") and not r.get("archived")),key=lambda r:r["created_at"],reverse=True)[:6]
+    candidates=sorted((r for r in public_repos if r["name"] not in PINNED and not r.get("fork") and not r.get("archived")),key=lambda r:r["created_at"],reverse=True)
     links=[]
     keep=set()
     for repo in candidates:
