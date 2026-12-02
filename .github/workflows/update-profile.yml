@@ -1,0 +1,40 @@
+name: Update profile cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'profile.json'
+      - '.github/workflows/update-profile.yml'
+permissions:
+  contents: write
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh contribution cards
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_profile.py --activity-only
+      - name: Refresh repository cards and counts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_REPO_TOKEN: ${{ secrets.PROFILE_REPO_TOKEN }}
+        run: python3 scripts/repo_dashboard.py
+      - name: Commit refreshed profile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md assets data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh GitHub profile cards"
+          git push
