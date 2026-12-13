@@ -18,6 +18,8 @@
 <!-- latest-public:start -->
 ### Latest public projects
 
+<a href="https://github.com/drabkb786/Esim-loop-end"><img src="./assets/repo-Esim-loop-end.svg" width="410" alt="Esim-loop-end. Public GitHub project."></a>
+<a href="https://github.com/drabkb786/shot-record"><img src="./assets/repo-shot-record.svg" width="410" alt="shot-record. Public GitHub project."></a>
 <a href="https://github.com/drabkb786/Nooteen-"><img src="./assets/repo-Nooteen-.svg" width="410" alt="Nooteen+. Android digital wellbeing and recovery tools. Public testing version."></a>
 <a href="https://github.com/drabkb786/connect-github"><img src="./assets/repo-connect-github.svg" width="410" alt="connect-github. Public GitHub project."></a>
 <a href="https://github.com/drabkb786/drabkb786.github.io"><img src="./assets/repo-drabkb786.github.io.svg" width="410" alt="drabkb786.github.io. Public GitHub project."></a>
