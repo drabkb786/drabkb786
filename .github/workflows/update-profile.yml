@@ -2,12 +2,14 @@ name: Update profile cards
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 * * * *'
   push:
     branches: [main]
     paths:
       - 'scripts/**'
+      - 'tests/**'
       - 'profile.json'
+      - 'data/private-count.json'
       - '.github/workflows/update-profile.yml'
 permissions:
   contents: write
@@ -16,25 +18,25 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    if: github.repository == 'drabkb786/drabkb786' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Refresh contribution cards
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check filtering, counts and rendering
+        run: python3 -m unittest discover -s tests -v
+      - name: Refresh contribution history
         continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_profile.py --activity-only
-      - name: Refresh repository cards and counts
+      - name: Build from publicly accessible repositories
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PROFILE_REPO_TOKEN: ${{ secrets.PROFILE_REPO_TOKEN }}
         run: python3 scripts/repo_dashboard.py
-      - name: Commit refreshed profile
+      - name: Publish changed cards and counts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- README.md assets data
+          git add -- README.md preview.html assets data/public-github.json data/repository-counts.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh GitHub profile cards"
+          git commit -m "Refresh project gallery and profile statistics"
           git push

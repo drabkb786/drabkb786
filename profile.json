@@ -1,38 +1,18 @@
 {
   "username": "drabkb786",
   "name": "Abdul Basit",
-  "tagline": "Law student seeking knowledge in software engineering.",
-  "bio": "I build tools for servers, Android, deal with beckend data and everyday workflows.",
-  "focus": "Software engineering / Automation / VPS tools",
-  "education": "LL.B. Student",
+  "education": "Law student",
   "location": "Pakistan",
-  "skills": [
-    "Python",
-    "Java",
-    "TypeScript",
-    "Linux",
-    "Git"
-  ],
-  "projects": [
-    {
-      "repo": "secure-vps-panel",
-      "name": "NOWAY VPS Control Room",
-      "description": "Manage VPS services, users and client configurations.",
-      "tags": [
-        "Python",
-        "Linux",
-        "VPS"
-      ]
-    },
-    {
-      "repo": "sensor-off",
-      "name": "Call Guard",
-      "description": "An Android call-screen utility for the OPPO A15.",
-      "tags": [
-        "Java",
-        "Android 10",
-        "Test build"
-      ]
-    }
-  ]
+  "bio": "I build Android apps, server tools and desktop software.",
+  "skills": ["Python", "Java", "TypeScript", "Linux", "Git"],
+  "projects": {
+    "Esim-loop-end": ["Esim Loop End", "A Python proxy with automatic tunnel recovery.", "signal", "#6ce4d7"],
+    "shot-record": ["Noway Shot Studio", "Record and edit video on Windows.", "video", "#c2a3ff"],
+    "Nooteen-": ["Nooteen+", "Digital wellbeing tools for Android.", "leaf", "#9ee599"],
+    "sensor-off": ["Call Guard", "An Android call screen for the OPPO A15.", "phone", "#ffaf88"],
+    "secure-vps-panel": ["NOWAY VPS Control Room", "Manage servers, users and client settings.", "server", "#8ec6ff"],
+    "connect-github": ["Connect GitHub", "A TypeScript web project for GitHub.", "branch", "#f8cd77"],
+    "drabkb786.github.io": ["GitHub Pages", "My personal GitHub Pages repository.", "globe", "#ffa9cf"],
+    "nowayxaqeel": ["Noway × Aqeel", "A web app and browser extension.", "window", "#87ded9"]
+  }
 }

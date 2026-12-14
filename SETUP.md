@@ -1,40 +1,27 @@
-# Install this GitHub profile
+# Maintaining the profile
 
-The target account is `drabkb786`. The profile repository must be public and named `drabkb786`.
+[View the profile](https://github.com/drabkb786) · [Run or inspect a refresh](https://github.com/drabkb786/drabkb786/actions/workflows/update-profile.yml)
 
-1. Create the repository at https://github.com/new?name=drabkb786 and enable **Add a README file**.
-2. Copy the contents of this folder into that repository. Include the `.github` directory.
-3. Open **Actions → Update profile cards → Run workflow** for the first refresh. Scheduled refreshes run daily.
-4. Open https://github.com/drabkb786 to view the Overview.
+The workflow runs at minute 17 of each hour, on changes to the generator or source data, and on manual dispatch. Scheduled jobs can be delayed. A refresh creates a commit only when the rendered files or data change.
 
-To publish using GitHub CLI, open a terminal in this extracted folder. Sign into the `drabkb786` account, then run the following commands if the target repository has not been created yet.
+## Repository counts
 
-```bash
-gh auth login
-git init -b main
-git add .
-git commit -m "Create Abdul Basit GitHub profile"
-gh repo create drabkb786/drabkb786 --public --description "Abdul Basit | Law student exploring software engineering" --source . --remote origin --push
-```
+- **Public** includes the profile repository and each accessible public repository owned by the account. Projects appear once, newest first. Forks and archived repositories are included when public and accessible.
+- **Private** comes from the aggregate in `data/private-count.json`. The account inventory runs separately from the public workflow. Only a count and verification date belong in that file. The repository token does not have account-wide access. If the inventory stops refreshing, the last verified aggregate stays visible.
+- **Blocked** counts public listings for which GitHub explicitly reports a repository block. Rate limits and transient errors stop the run so they cannot be miscounted.
+- **Total** adds the three categories. A visibility change may take two refreshes to settle.
 
-## Update the design
+The public workflow sends no private inventory to the runner. It never changes repository visibility. Newly public projects use GitHub metadata unless customized in `profile.json`. Removed projects lose their cards on the next successful refresh. Previous commits and cached images can retain previously public information.
 
-Edit `profile.json`, then regenerate the cards with Python 3.10 or newer.
+## Editing the cards
 
-```bash
-python scripts/update_profile.py
-```
+Edit `profile.json` for biography, tools or project overrides. Each override stores the display name, short description, icon key and accent color. No entry is required for new projects. GitHub supplies public activity. A calendar fetch failure retains the previous calendar without interrupting the project refresh.
 
-To rebuild the cards from the saved snapshot without network requests, use this command.
+With Python 3.10 or newer, run the following from the repository root.
 
-```bash
-python scripts/update_profile.py --offline
-```
+~~~sh
+python3 -m unittest discover -s tests -v
+python3 scripts/update_profile.py --offline
+~~~
 
-The workflow uses GitHub's automatic `GITHUB_TOKEN` and needs **Contents: write** permission to commit refreshed cards. GitHub may pause scheduled workflows after extended repository inactivity. The manual Run workflow button remains available.
-
-The contribution calendar uses the public GitHub calendar. Aggregate counts follow the profile's public contribution visibility. Language labels describe public repositories. Edit the profile fields whenever your skills or projects change.
-
-## Automatic repository dashboard
-
-The profile workflow refreshes every six hours and can also be run manually. Public repositories and newest public non-fork projects are fetched from GitHub. To enable private and total counts, create a fine-grained personal access token for **all repositories** owned by `drabkb786` with repository **Metadata: read-only** only. Store it as the Actions repository secret `PROFILE_REPO_TOKEN`. Do not commit the token or give it write permissions. The workflow verifies the token owner and public repository coverage; ensure all repositories are selected. Private names and details are never published, only aggregate counts. Without the token, public counts still refresh and private/total remain explicitly dated snapshots. Run the workflow manually after setup. GitHub scheduled runs can be delayed or disabled after inactivity.
+Open `preview.html` at desktop and mobile widths. To fetch current public data, omit `--offline`. Use GitHub Actions for routine updates. The workflow needs only its standard repository-scoped token with contents write access.

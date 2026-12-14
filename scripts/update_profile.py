@@ -9,176 +9,32 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
 import tempfile
+import math
 import textwrap
 import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-BG, PANEL, INK, MUTED = "#0B1120", "#111827", "#E5E7EB", "#94A3B8"
-EDGE, GREEN, CYAN, PURPLE = "#263447", "#34D399", "#22D3EE", "#A78BFA"
-LEVELS = ["#1D2939", "#164B40", "#1E8061", "#25B582", GREEN]
 
 
 def esc(value):
     return html.escape(str(value), quote=True)
 
 
-def text(x, y, value, size=16, color=INK, weight=400, extra=""):
+def text(x, y, value, size=16, color="#fff", weight=400, extra=""):
     return (
         f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
         f'font-weight="{weight}" {extra}>{esc(value)}</text>'
     )
 
 
-def rect(x, y, w, h, fill=PANEL, radius=10, stroke=None, extra=""):
+def rect(x, y, w, h, fill="#141419", radius=10, stroke=None, extra=""):
     border = f' stroke="{stroke}" stroke-width="1"' if stroke else ""
     return (
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" '
         f'fill="{fill}"{border} {extra}/>'
     )
-
-
-def svg(width, height, title, parts, defs=""):
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title)}">'
-        f'<title>{esc(title)}</title>'
-        '<style>text{font-family:ui-monospace,SFMono-Regular,Consolas,'
-        '"Liberation Mono",monospace} '
-        '@keyframes typeLine{0%,6%{width:0}32%,92%{width:var(--line-width)}100%{width:0}} '
-        '@keyframes blink{50%{opacity:0}} .cursor{animation:blink 1.1s steps(1,end) infinite} '
-        '@media(prefers-reduced-motion:reduce){.reveal,.cursor{animation:none!important}}'
-        '</style>'
-        f'<defs>{defs}</defs>'
-        + rect(0.5, 0.5, width - 1, height - 1, BG, 16, EDGE)
-        + "".join(parts)
-        + "</svg>\n"
-    )
-
-
-def panel_header(width, title):
-    return [
-        text(29, 33, title, 13, MUTED),
-        rect(26, 48, width - 52, 1, EDGE, 0),
-    ]
-
-
-def draw_monogram(x, y, cell=15, animated=True):
-    letters = ["01110", "11011", "10001", "11111", "10001", "10001", "10001"]
-    letter_b = ["11110", "10001", "10001", "11110", "10001", "10001", "11110"]
-    out = []
-    for row in range(7):
-        for column, value in enumerate(letters[row] + "00" + letter_b[row]):
-            if value != "1":
-                continue
-            anim = (
-                '<animate attributeName="opacity" values="0;1" dur="0.35s" '
-                f'begin="{(row * 0.07 + column * 0.02):.2f}s" fill="freeze"/>'
-                if animated else ""
-            )
-            out.append(
-                f'<rect x="{x+column*cell}" y="{y+row*cell}" '
-                f'width="{cell-3}" height="{cell-3}" rx="2" fill="{GREEN}">'
-                + anim + "</rect>"
-            )
-    return "".join(out)
-
-
-def typing_line(x, y, value, size, color, key, delay):
-    width = len(value) * size * .602 + 13
-    clip = (
-        f'<defs><clipPath id="{key}"><rect x="{x}" y="{y-size-3}" '
-        f'width="{width:.2f}" height="{size+10}" class="reveal" '
-        f'style="--line-width:{width:.2f}px;animation:typeLine 16s '
-        f'steps({len(value)},end) {delay}s infinite"/></clipPath></defs>'
-    )
-    return clip + f'<g clip-path="url(#{key})">' + text(x, y, value, size, color, 500) + '</g>'
-
-
-def hero(profile, mobile=False):
-    width, height = (460, 490) if mobile else (920, 340)
-    out = panel_header(width, f'{profile["username"]} / profile')
-    if mobile:
-        out += [
-            rect(28, 70, 104, 83, PANEL, 10, EDGE),
-            draw_monogram(36, 83, 7),
-            text(150, 101, profile["name"].split()[0], 29, INK, 700),
-            text(150, 137, " ".join(profile["name"].split()[1:]), 29, INK, 700),
-            text(30, 190, f'@{profile["username"]}', 15, CYAN),
-        ]
-        lines = textwrap.wrap(profile["tagline"], 36)
-        for i, line in enumerate(lines):
-            out.append(typing_line(30, 231 + i * 25, line, 17, GREEN, f'line-{i}', i * 1.4))
-        for i, line in enumerate(textwrap.wrap(profile["bio"], 40)):
-            out.append(text(30, 309 + i * 23, line, 15, MUTED))
-        out += [
-            rect(30, 375, 400, 1, EDGE, 0),
-            text(30, 409, "tools", 13, MUTED),
-            text(113, 409, "Python / Java / TypeScript", 14),
-            text(30, 441, "study", 13, MUTED),
-            text(113, 441, profile["education"], 14),
-            text(30, 473, "based", 13, MUTED),
-            text(113, 473, profile["location"], 14),
-        ]
-    else:
-        out += [
-            rect(30, 71, 224, 235, PANEL, 12, EDGE),
-            draw_monogram(46, 125, 17),
-            text(49, 98, "AB", 13, MUTED, 500),
-            text(49, 279, "LAW + CODE", 13, GREEN, 600),
-            text(288, 114, profile["name"], 42, INK, 700),
-            text(290, 146, f'@{profile["username"]}', 15, CYAN),
-            rect(386, 134, 8, 15, CYAN, 0, extra='class="cursor"'),
-        ]
-        for i, line in enumerate(textwrap.wrap(profile["tagline"], 53)):
-            out.append(typing_line(290, 185 + i * 25, line, 17, GREEN, f'line-{i}', i * 1.4))
-        out.append(text(290, 245, profile["bio"], 14.2, MUTED))
-        out += [
-            text(290, 278, "study", 13, MUTED),
-            text(372, 278, f'{profile["education"]} / {profile["location"]}', 14),
-            text(290, 306, "tools", 13, MUTED),
-            text(372, 306, "Python / Java / TypeScript", 14),
-        ]
-    return svg(width, height, profile["name"] + ". " + profile["tagline"], out)
-
-
-def project_card(profile, project, index):
-    width, height = 440, 215
-    out = [
-        text(25, 33, project["repo"], 12.5, MUTED),
-        rect(25, 49, 390, 1, EDGE, 0),
-        text(25, 85, project["name"], 21.5 if index == 0 else 24, INK, 700),
-    ]
-    for i, line in enumerate(textwrap.wrap(project["description"], 42)):
-        out.append(text(25, 116 + i * 22, line, 14, MUTED))
-    x = 25
-    for label in project["tags"]:
-        w = len(label) * 7.8 + 22
-        out += [
-            rect(x, 168, w, 25, "#142D2C" if index == 0 else "#232038", 5),
-            text(x + 11, 185, label, 12.5, GREEN if index == 0 else PURPLE),
-        ]
-        x += w + 8
-    return svg(width, height, project["name"] + ". " + project["description"], out)
-
-
-def stack(profile, mobile=False):
-    width, height = (460, 178) if mobile else (920, 99)
-    out = []
-    x, y = 25, 25
-    for i, label in enumerate(profile["skills"]):
-        w = len(label) * 10.4 + 49
-        if mobile and x + w > width - 25:
-            x, y = 25, y + 70
-        out += [
-            rect(x, y, w, 48, PANEL, 7, EDGE),
-            rect(x + 14, y + 19, 8, 8, GREEN if i % 2 == 0 else CYAN, 2),
-            text(x + 32, y + 30, label, 17, INK, 500),
-        ]
-        x += w + 13
-    return svg(width, height, "Tools I work with: " + ", ".join(profile["skills"]), out)
 
 
 def statistics(snapshot):
@@ -192,78 +48,6 @@ def statistics(snapshot):
         (sum(day["count"] > 0 for day in days), "ACTIVE DAYS"),
         (longest, "LONGEST STREAK"),
     ]
-
-
-def activity(snapshot, mobile=False):
-    width, height = (460, 257) if mobile else (920, 163)
-    out = [text(26, 32, "LAST 12 MONTHS", 12, MUTED, 500)]
-    for i, (number, label) in enumerate(statistics(snapshot)):
-        x = 28 + (i % 2) * 220 if mobile else 28 + i * 300
-        y = 84 + (i // 2) * 91 if mobile else 83
-        out += [
-            text(x, y, f"{number:,}", 32, GREEN if i < 2 else INK, 700),
-            text(x, y + 26, label, 11.5, MUTED),
-        ]
-    note = "Longest streak in the displayed period."
-    out.append(text(26, height - 14, "Refreshed " + snapshot["refreshed_date"], 11.5, MUTED))
-    return svg(width, height, "GitHub activity. " + ". ".join(
-        f"{v:,} {k.lower()}" for v, k in statistics(snapshot)
-    ) + ". " + note, out)
-
-
-def calendar(snapshot, mobile=False):
-    days = snapshot["contributions"]
-    end = dt.date.fromisoformat(days[-1]["date"])
-    if mobile:
-        first = end.replace(day=1) - dt.timedelta(days=1)
-        start = first.replace(day=1)
-        shown = [d for d in days if d["date"] >= start.isoformat()]
-        width, height, step, box, left, top = 460, 340, 32, 23, 43, 78
-        title = "RECENT CONTRIBUTIONS"
-    else:
-        shown = days
-        width, height, step, box, left, top = 920, 240, 15.9, 11.6, 52, 77
-        title = "CONTRIBUTION CALENDAR"
-    start_date = dt.date.fromisoformat(shown[0]["date"])
-    week_start = start_date - dt.timedelta(days=(start_date.weekday() + 1) % 7)
-    out = [text(26, 32, title, 12, MUTED, 500)]
-    if not mobile:
-        for label, row in [("M", 1), ("W", 3), ("F", 5)]:
-            out.append(text(27, top + row * step + 10, label, 9.5, MUTED))
-    previous = None
-    for day in shown:
-        date = dt.date.fromisoformat(day["date"])
-        diff = (date - week_start).days
-        column, row = divmod(diff, 7)
-        if mobile:
-            weeks = (end - week_start).days // 7 + 1
-            left = (width - ((weeks - 1) * step + box)) / 2
-        if date.month != previous:
-            if column < (10 if mobile else 51):
-                out.append(text(left + column * step, 57 if mobile else 63,
-                                date.strftime("%b"), 11.5, MUTED))
-            previous = date.month
-        x, y = left + column * step, top + row * step
-        color = LEVELS[day["level"]]
-        count = day["count"]
-        anim = (
-            '<animate attributeName="opacity" values="0;1" dur="0.5s" '
-            f'begin="{min(column * .015, .9):.3f}s" fill="freeze"/>'
-        )
-        out.append(
-            f'<rect x="{x:.2f}" y="{y:.2f}" width="{box}" height="{box}" '
-            f'rx="2.5" fill="{color}"><title>{day["date"]}: '
-            f'{count} contribution{"s" if count != 1 else ""}</title>{anim}</rect>'
-        )
-    footer_y = height - 19
-    out += [text(26, footer_y, "GitHub public calendar", 11.5, MUTED)]
-    label_x = width - 182
-    out.append(text(label_x, footer_y, "Less", 10.5, MUTED))
-    for i, color in enumerate(LEVELS):
-        out.append(rect(label_x + 33 + i * 16, footer_y - 9, 11, 11, color, 2))
-    out.append(text(label_x + 118, footer_y, "More", 10.5, MUTED))
-    return svg(width, height, "Public contributions from " + shown[0]["date"] +
-               " to " + shown[-1]["date"], out)
 
 
 class ContributionParser(HTMLParser):
@@ -329,19 +113,8 @@ def get(url, json_result=True):
     return json.loads(content) if json_result else content.decode("utf-8")
 
 
-def validate(profile):
-    if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})", profile["username"]):
-        raise ValueError("Invalid GitHub username")
-    for project in profile["projects"]:
-        if not re.fullmatch(r"[A-Za-z0-9_.-]+", project["repo"]):
-            raise ValueError("Invalid repository name")
-    if len(profile["projects"]) != 2:
-        raise ValueError("This layout displays two featured projects")
-
-
 def fetch_snapshot(profile):
     username = profile["username"]
-    user = get(f"https://api.github.com/users/{username}")
     parser = ContributionParser()
     parser.feed(get(f"https://github.com/users/{username}/contributions", False))
     records = parser.records()
@@ -355,7 +128,6 @@ def fetch_snapshot(profile):
     return {
         "username": username,
         "refreshed_date": today.isoformat(),
-        "public_repos": user["public_repos"],
         "contributions": records,
     }
 
@@ -369,110 +141,280 @@ def atomic_write(path, content):
     os.replace(temporary, path)
 
 
-def build(profile, snapshot):
-    if snapshot.get("username", "").lower() != profile["username"].lower():
-        raise ValueError("Saved data belongs to a different GitHub profile")
-    return {
-        "hero.svg": hero(profile),
-        "hero-mobile.svg": hero(profile, True),
-        "stack.svg": stack(profile),
-        "stack-mobile.svg": stack(profile, True),
-        "project-vps.svg": project_card(profile, profile["projects"][0], 0),
-        "project-android.svg": project_card(profile, profile["projects"][1], 1),
-        "activity.svg": activity(snapshot),
-        "activity-mobile.svg": activity(snapshot, True),
-        "calendar.svg": calendar(snapshot),
-        "calendar-mobile.svg": calendar(snapshot, True),
-    }
+GOLD, WHITE, MUTED = "#f4c577", "#faf8f3", "#b1b4c2"
+RULE = "#303039"
+MONO = 'font-family="Consolas, Liberation Mono, monospace" letter-spacing="1.4"'
+ICON = {
+    "signal": "M2 20v-3h2v3zM8 20v-8h2v8zM14 20V7h2v13zM20 20V3h2v17z",
+    "video": "M3 5h12v14H3zM15 10l6-4v12l-6-4M7 9l4 3-4 3z",
+    "leaf": "M20 3C15 6 2 2 4 14c1 8 15 8 16-11ZM3 21 15 9",
+    "phone": "M7 3 4 4Q1 6 7 15t13 5l1-4-5-2-2 2-6-6 2-2z",
+    "server": "M3 3h18v7H3zM3 14h18v7H3zM7 6.5h1M7 17.5h1M12 6.5h5M12 17.5h5",
+    "branch": "M6 8v8m0 0c0-6 12-1 12-8M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
+    "globe": "M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20",
+    "window": "M2 4h20v16H2zM2 9h20M6 6.5h.1M10 6.5h.1M8 9v11",
+    "book": "M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4h13M9 3v7l2-2 2 2V3",
+    "lock": "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3",
+    "blocked": "M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M5 5l14 14",
+    "layers": "M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+    "code": "M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18",
+    "arrow": "M5 19 19 5M6 5h13v13",
+}
 
 
-def render_readme(profile):
-    username = profile['username']
-    url = f'https://github.com/{username}'
-    projects = profile['projects']
-    intro = esc(f"{profile['name']}, @{username}. {profile['tagline']}")
-    return textwrap.dedent(f'''\
-        <p align="center">
-          <picture>
-            <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg">
-            <img src="./assets/hero.svg" alt="{intro}" width="920">
-          </picture>
-        </p>
+def icon(name, x, y, scale, color):
+    return (f'<path d="{ICON[name]}" transform="translate({x} {y}) scale({scale})" '
+            f'fill="none" stroke="{color}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>')
 
-        <p align="center">
-          <a href="{url}?tab=repositories">Browse my repositories</a> &nbsp; · &nbsp;
-          <a href="{url}/{projects[0]['repo']}/issues">VPS project support</a>
-        </p>
 
-        ## Projects
+def svg(w, h, title, parts, defs="", bg="#111218"):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">\n'
+            f'<title>{esc(title)}</title><defs><clipPath id="box"><rect width="{w}" height="{h}" rx="18"/></clipPath>{defs}</defs>\n'
+            '<g clip-path="url(#box)" font-family="Arial, Helvetica, sans-serif">'
+            + rect(0, 0, w, h, bg, 0) + "\n" + "\n".join(parts) +
+            rect(.5, .5, w-1, h-1, "none", 18, RULE) + "</g></svg>\n")
 
-        <a href="{url}/{projects[0]['repo']}"><img src="./assets/project-vps.svg" width="410" alt="{esc(projects[0]['name'] + '. ' + projects[0]['description'])}"></a>
-        <a href="{url}/{projects[1]['repo']}"><img src="./assets/project-android.svg" width="410" alt="{esc(projects[1]['name'] + '. ' + projects[1]['description'])}"></a>
 
-        ## Tools I work with
+def gold_knot():
+    def point(t):
+        return 42*(math.sin(t)+2*math.sin(2*t)), 42*(math.cos(t)-2*math.cos(2*t))
 
-        <picture>
-          <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
-          <img src="./assets/stack.svg" width="920" alt="{esc(', '.join(profile['skills']))}">
-        </picture>
+    def tangent(t):
+        return 42*(math.cos(t)+4*math.cos(2*t)), 42*(-math.sin(t)+4*math.sin(2*t))
 
-        ## Contributions
+    def pair(p):
+        return f"{p[0]:.2f},{p[1]:.2f}"
 
-        <picture>
-          <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
-          <img src="./assets/activity.svg" width="920" alt="GitHub contribution totals, active days, longest streak. Refreshed daily.">
-        </picture>
+    start = -math.pi/3
+    step = math.pi/12
+    path = "M" + pair(point(start))
+    for i in range(8):
+        a, b = start + i*step, start + (i+1)*step
+        c = [v+d*step/3 for v,d in zip(point(a), tangent(a))]
+        e = [v-d*step/3 for v,d in zip(point(b), tangent(b))]
+        path += " C" + " ".join(map(pair, (c, e, point(b))))
+    finishes = [
+        (50, "#140d07"), (48, "#9c6736"), (46, "url(#foil)"),
+        (43, "#624119"), (41, "url(#foil)"), (37, "#5c3615"),
+        (36, "url(#foil)"), (32, "#593710"), (31, "url(#foil)"),
+        (27, "#643e18"), (26, "url(#foil)"), (22, "#6a4018"),
+        (21, "url(#foil)"), (17, "#764920"), (16, "url(#foil)"),
+        (12, "#75441b"), (11, "url(#foil)"), (7, "#7b4c15"), (6, "url(#foil)"),
+        (2, "#805120"), (1, "url(#foil)"),
+    ]
+    ribbon = "".join(f'<use xlink:href="#curve" stroke-width="{s}" stroke="{c}"/>' for s,c in finishes)
+    return f"""<linearGradient id="foil" x1="0" y1=".25" x2="1" y2=".75">
+    <stop stop-color="#fff7c9"/><stop offset=".09" stop-color="#eaac52"/>
+    <stop offset=".24" stop-color="#6d3e17"/><stop offset=".36" stop-color="#dda153"/>
+    <stop offset=".52" stop-color="#fff8cd"/><stop offset=".61" stop-color="#ffe4a0"/>
+    <stop offset=".78" stop-color="#b9722c"/><stop offset=".91" stop-color="#75461d"/>
+    <stop offset="1" stop-color="#fff0ab"/></linearGradient>
+    <path id="curve" d="{path}" fill="none"/>
+    <g id="ribbon" stroke-linecap="round">{ribbon}</g>
+    <clipPath id="seam"><rect x="0" y="-100" width="154" height="180"/></clipPath>"""
 
-        <picture>
-          <source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg">
-          <img src="./assets/calendar.svg" width="920" alt="My GitHub contribution calendar for the last 12 months, updated daily.">
-        </picture>
 
-        <details>
-        <summary>About this profile</summary>
+def hero(profile, mobile=False):
+    w, h = (460, 276) if mobile else (960, 300)
+    x = 25 if mobile else 44
+    defs = gold_knot() + """
+    <radialGradient id="glow"><stop stop-color="#654624"/><stop offset=".52" stop-color="#30241d"/><stop offset="1" stop-color="#101115" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".8" fill="#ecd4a2" opacity=".2"/></pattern>
+    <style>@media (prefers-reduced-motion:no-preference){.orbit{animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}</style>"""
+    art = "translate(375 89) scale(.48)" if mobile else "translate(755 157) scale(.91)"
+    parts = [f'<g transform="{art}"><circle r="315" fill="url(#glow)"/>',
+             '<circle r="265" fill="url(#grid)"/><g class="orbit">',
+             '<circle r="168" fill="none" stroke="#e6c587" opacity=".26"/>',
+             '<circle r="190" fill="none" stroke="#e6c587" stroke-dasharray="1 10" opacity=".6"/>',
+             '<path d="M-238 0H238M0-230V230" stroke="#f0c994" opacity=".16"/>']
+    for angle in (32, 142, 226, 324):
+        parts.append(f'<g transform="rotate({angle}) translate(168 0)"><path d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#ffe7ac"/></g>')
+    parts += ['</g><g transform="rotate(-16)">',
+              '<use xlink:href="#ribbon"/><use xlink:href="#ribbon" transform="rotate(120)"/>',
+              '<use xlink:href="#ribbon" transform="rotate(240)"/>',
+              '<g clip-path="url(#seam)"><use xlink:href="#ribbon"/></g></g></g>']
+    parts += [f'<g transform="translate({x} {28 if mobile else 42})"><path d="M0 25 12 0h6L6 25zm10 0L21 0h8q11 1 6 12 6 13-8 13zm9-5h8q6 0 3-5h-8zm5-10h5q6-5-2-5h-1z" fill="{GOLD}" fill-rule="evenodd"/></g>',
+              text(x+49, 46 if mobile else 61, "@"+profile["username"].upper(), 14, GOLD, 700, MONO),
+              text(x-2, 120 if mobile else 156, profile["name"], 48 if mobile else 78, WHITE, 700, 'letter-spacing="-2.5"'),
+              text(x, 160 if mobile else 201, profile["education"]+"   /   "+profile["location"], 19 if mobile else 22, GOLD, 500)]
+    for i,line in enumerate(textwrap.wrap(profile["bio"], 43 if mobile else 62)):
+        parts.append(text(x, (206 if mobile else 247) + 25*i, line, 18 if mobile else 19, MUTED))
+    return svg(w, h, profile["name"]+" · "+profile["bio"], parts, defs, "#0e0f13")
+def overview(data, mobile=False):
+    w, h = (460, 178) if mobile else (960, 118)
+    parts = []
+    fields = [("public", "book", "#7cdec5"), ("private", "lock", "#b8abff"),
+              ("blocked", "blocked", "#ffab91"), ("total", "layers", GOLD)]
+    for i, (key, glyph, color) in enumerate(fields):
+        x = 26 + (i % 2 * 230 if mobile else 240*i)
+        y = (i//2)*89 if mobile else 12
+        if i:
+            parts.append(rect(x-26, y+14, 1, 62, RULE, 0))
+        parts.extend([icon(glyph, x, y+31, 1.15, color),
+                      text(x+47, y+36, key.upper(), 14, MUTED, 600, MONO),
+                      text(x+46, y+71, f'{data[key]:,}', 32, WHITE, 700)])
+    if mobile:
+        parts.append(rect(17, 89, 426, 1, RULE, 0))
+    return svg(w, h, " · ".join(f"{data[k]} {k}" for k, _, _ in fields), parts)
 
-        The cards use self-contained SVG animations. GitHub Actions refreshes the public contribution data each day.
 
-        Edit profile.json to change the introduction, skills and featured projects. The source is in scripts/.
+def card(profile, repo, mobile=False):
+    name = repo["name"]
+    title, description, glyph, color = profile["projects"].get(
+        name, [name, repo["description"], "code", GOLD])
+    language = repo["language"] or ("Fork" if repo["fork"] else "Repository")
+    date = dt.date.fromisoformat(repo["created_at"][:10])
+    if not description:
+        description = f'{"Forked" if repo["fork"] else "Created"} {date:%B %Y}'
+    desc = " ".join(description.split())
+    defs = f'<radialGradient id="light"><stop stop-color="{color}" stop-opacity=".14"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>'
+    w, h = (220, 154) if mobile else (470, 165)
+    parts = [f'<circle cx="34" cy="0" r="{w*.6}" fill="url(#light)"/>',
+             icon(glyph, 20, 21, 1 if mobile else 1.1, color), icon("arrow", w-45, 22, .87, MUTED)]
+    if mobile:
+        lines = textwrap.wrap(title, 17, max_lines=2, placeholder="…")
+        for i, line in enumerate(lines):
+            parts.append(text(18, 78+22*i, line, 17, WHITE, 700, 'letter-spacing="-.4"'))
+        parts.append(text(19, 131, language[:20], 14, color, 500))
+    else:
+        label = textwrap.shorten(language, 22, placeholder="…")
+        title_line = title if len(title) <= 29 else title[:28]+"…"
+        parts += [text(60, 41, label.upper(), 13, color, 600, MONO),
+                  text(21, 88, title_line, min(25, int(590/len(title_line))), WHITE, 700, 'letter-spacing="-.6"')]
+        for i, line in enumerate(textwrap.wrap(desc, 48, max_lines=2, placeholder="…")):
+            parts.append(text(22, 120+i*22, line, 16, MUTED))
+    return svg(w, h, title+". "+desc, parts, defs)
 
-        Design references — [navi3582](https://github.com/navi3582) and [DenverCoder1](https://github.com/DenverCoder1). Original artwork and implementation for {profile['name']}.
 
-        </details>
-        ''')
+def stack(profile, mobile=False):
+    w, h = (460, 112) if mobile else (960, 74)
+    skills = profile["skills"]
+    parts = []
+    for i, label in enumerate(skills):
+        divisor = 3 if mobile else len(skills)
+        row = i//divisor
+        cols = min(divisor, len(skills) - row*divisor)
+        x = w/cols * (i % divisor + .5)
+        y = 34+row*52 if mobile else 43
+        if i%divisor:
+            parts.append(rect(int(x-w/cols/2), y-18, 1, 25, RULE, 0))
+        parts.append(text(x, y, label, 18 if mobile else 19, GOLD, 600, 'text-anchor="middle"'))
+    return svg(w, h, ", ".join(skills), parts)
+
+
+def activity(snapshot, mobile=False):
+    w, h = (460, 109) if mobile else (960, 114)
+    parts = []
+    for i, (count, label) in enumerate(statistics(snapshot)):
+        x = w*(i+.5)/3
+        parts += [text(x, 52, f"{count:,}", 29 if mobile else 34, GOLD, 700, 'text-anchor="middle"'),
+                  text(x, 81, label, 12 if mobile else 15, MUTED, 600, 'text-anchor="middle"')]
+    return svg(w, h, " · ".join(f"{v} {k.lower()}" for v,k in statistics(snapshot)), parts)
+
+
+def calendar(snapshot, mobile=False):
+    palette = ["#24252c", "#624323", "#a66b2c", "#e6a64a", "#ffe4a0"]
+    w, h = (460, 352) if mobile else (960, 209)
+    points = snapshot["contributions"]
+    start = dt.date.fromisoformat(points[0]["date"])
+    start -= dt.timedelta(days=start.weekday())
+    parts = []
+    for day in points:
+        when = dt.date.fromisoformat(day["date"])
+        col, row = divmod((when-start).days, 7)
+        segment, slot = divmod(col, 27 if mobile else 54)
+        step = 15 if mobile else 17
+        x = (28 if mobile else 29) + slot*step
+        y = 46 + segment*146
+        if 1 <= when.day <= 7 and row == 0 and slot < (26 if mobile else 52):
+            parts.append(text(x, y-13, when.strftime("%b"), 13, MUTED))
+        parts.append(rect(x, y+row*step, step-3, step-3, palette[day["level"]], 2))
+    parts += [text(28, h-17, start.strftime("%b %Y")+"  –  "+dt.date.fromisoformat(points[-1]["date"]).strftime("%b %Y"), 14, MUTED),
+              text(w-202, h-17, "Less", 14, MUTED), text(w-59, h-17, "More", 14, MUTED)]
+    for level,color in enumerate(palette):
+        parts.append(rect(w-160+level*19, h-29, 13, 13, color, 2))
+    return svg(w, h, "Contribution calendar through "+points[-1]["date"], parts)
+
+
+def picture(name, alt, width="100%"):
+    small = "mobile-"+name if name.startswith("repo-") else name+"-mobile"
+    return (f'<picture><source media="(max-width: 600px)" srcset="./assets/{small}.svg">'
+            f'<img width="{width}" src="./assets/{name}.svg" alt="{esc(alt)}"></picture>')
+
+
+def build(profile, snapshot, data):
+    user = profile["username"]
+    if snapshot["username"] != user:
+        raise ValueError("Wrong contribution owner")
+    url = f"https://github.com/{user}"
+    title = profile["name"]+" · "+profile["education"]+" / "+profile["location"]+". "+profile["bio"]
+    counts = " · ".join(f'{data[key]} {key}' for key in ("public", "private", "blocked", "total"))
+    blocks = [picture("hero", title), picture("repository-overview", counts),
+              f'<p align="center"><a href="{url}?tab=repositories">Repositories</a> &nbsp; · &nbsp; '
+              f'<a href="{url}/{user}">Profile source</a> &nbsp; · &nbsp; '
+              f'<a href="{url}/{user}/actions/workflows/update-profile.yml">Refresh history</a></p>',
+              "<h2>Public projects</h2>"]
+    cards = {}
+    for key, func, value in [("hero", hero, profile), ("repository-overview", overview, data),
+                             ("stack", stack, profile), ("activity", activity, snapshot), ("calendar", calendar, snapshot)]:
+        for mob in (False, True):
+            cards[key + ("-mobile" if mob else "") + ".svg"] = func(value, mob)
+    links = []
+    for repo in data["projects"]:
+        name = repo["name"]
+        key = "repo-"+name
+        for mob in (False, True):
+            cards[("mobile-" if mob else "")+key+".svg"] = card(profile, repo, mob)
+        alt = profile["projects"].get(name, [name, repo["description"]])[:2]
+        links.append(f'<a href="{url}/{name}">'+picture(key, ". ".join(alt), "49%")+"</a>")
+    for i in range(0, len(links), 2):
+        blocks.append('<p align="center">'+'\n'.join(links[i:i+2])+'</p>')
+    blocks.extend(["<h2>Tools I use</h2>", picture("stack", ", ".join(profile["skills"])),
+                   "<h2>Contributions</h2>", picture("activity", " · ".join(f"{n} {k.lower()}" for n,k in statistics(snapshot))),
+                   picture("calendar", "GitHub contribution calendar through "+snapshot["refreshed_date"]),
+                   '<details><summary>How the numbers work</summary>\n\n'
+                   f'<p>The public count includes the {len(links)} projects above and this profile repository. '
+                   'GitHub blocks access to the repositories counted as blocked. Only the number of private repositories is shown. '
+                   f'Private count verified on {data["verified_on"]}. '
+                   f'<a href="{url}/{user}/blob/main/SETUP.md">Refresh details</a></p>\n\n</details>'])
+    for filename, content in cards.items():
+        atomic_write(ROOT/"assets"/filename, content)
+    for path in (ROOT/"assets").glob("*.svg"):
+        if path.name not in cards and path.name.startswith(("repo-", "mobile-repo-", "project-")):
+            path.unlink()
+    body = "\n\n".join(blocks)+"\n"
+    atomic_write(ROOT/"README.md", body)
+    preview = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(profile['name'])} · GitHub profile preview</title>
+<style>
+:root{{color-scheme:light dark}}body{{font:16px/1.45 system-ui;margin:0 auto;padding:16px;max-width:920px}}
+h2{{font-size:22px;border-bottom:1px solid #85858555;padding-bottom:8px}}
+p{{margin:12px 0}}img{{vertical-align:middle;margin:4px 0}}a{{color:#2274d5}}
+@media(prefers-color-scheme:dark){{body{{background:#0d1117;color:#eee}}a{{color:#7cbcff}}}}
+@media(max-width:600px){{body{{font-size:13px;padding:10px}}p{{margin:6px 0}}h2{{font-size:18px}}}}
+</style></head><body><main>
+{body}</main></body></html>
+"""
+    atomic_write(ROOT/"preview.html", preview)
 
 
 def main():
-    args = argparse.ArgumentParser()
-    args.add_argument("--offline", action="store_true", help="Use the last successful snapshot")
-    args.add_argument("--activity-only", action="store_true", help="Refresh only contribution cards and snapshot")
-    options = args.parse_args()
-    profile = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
-    validate(profile)
-    snapshot_file = ROOT / "data/public-github.json"
-    snapshot = (json.loads(snapshot_file.read_text(encoding="utf-8"))
-                if options.offline else fetch_snapshot(profile))
-    cards = ({"activity.svg": activity(snapshot), "activity-mobile.svg": activity(snapshot, True),
-              "calendar.svg": calendar(snapshot), "calendar-mobile.svg": calendar(snapshot, True)}
-             if options.activity_only else build(profile, snapshot))
-    for name, content in cards.items():
-        atomic_write(ROOT / "assets" / name, content)
-    if not options.activity_only:
-        readme = render_readme(profile)
-        previous = (ROOT / 'README.md').read_text(encoding='utf-8') if (ROOT / 'README.md').exists() else ''
-        for block, before in [('latest-public', '## Tools I work with'), ('repo-overview', '<picture>\n  <source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg">')]:
-            match = re.search(rf'<!-- {block}:start -->.*?<!-- {block}:end -->', previous, re.S)
-            if match:
-                readme = readme.replace(before, match.group() + '\n\n' + before, 1)
-        atomic_write(ROOT / 'README.md', readme)
-    if not options.offline:
-        atomic_write(snapshot_file, json.dumps(snapshot, indent=2) + "\n")
-    print(f"Built {len(cards)} cards for @{profile['username']}. "
-          f"Data refreshed {snapshot['refreshed_date']}.")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--activity-only", action="store_true")
+    args = parser.parse_args()
+    profile = json.loads((ROOT/"profile.json").read_text())
+    calendar_file = ROOT/"data/public-github.json"
+    if not args.offline:
+        atomic_write(calendar_file, json.dumps(fetch_snapshot(profile), indent=2)+"\n")
+    if not args.activity_only:
+        from repo_dashboard import refresh
+        data = refresh(profile["username"], args.offline)
+        build(profile, json.loads(calendar_file.read_text()), data)
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (ValueError, OSError, KeyError, json.JSONDecodeError) as error:
-        print(f"Profile refresh failed: {error}", file=sys.stderr)
-        raise SystemExit(1)
+    main()

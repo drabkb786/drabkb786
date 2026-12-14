@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="220" height="154" viewBox="0 0 220 154" role="img" aria-label="Connect GitHub. A TypeScript web project for GitHub.">
+<title>Connect GitHub. A TypeScript web project for GitHub.</title><defs><clipPath id="box"><rect width="220" height="154" rx="18"/></clipPath><radialGradient id="light"><stop stop-color="#f8cd77" stop-opacity=".14"/><stop offset="1" stop-color="#f8cd77" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#box)" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="220" height="154" rx="0" fill="#111218" />
+<circle cx="34" cy="0" r="132.0" fill="url(#light)"/>
+<path d="M6 8v8m0 0c0-6 12-1 12-8M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0" transform="translate(20 21) scale(1)" fill="none" stroke="#f8cd77" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M5 19 19 5M6 5h13v13" transform="translate(175 22) scale(0.87)" fill="none" stroke="#b1b4c2" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="18" y="78" fill="#faf8f3" font-size="17" font-weight="700" letter-spacing="-.4">Connect GitHub</text>
+<text x="19" y="131" fill="#f8cd77" font-size="14" font-weight="500" >TypeScript</text><rect x="0.5" y="0.5" width="219" height="153" rx="18" fill="none" stroke="#303039" stroke-width="1" /></g></svg>
