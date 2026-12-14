@@ -2,7 +2,7 @@
   "username": "drabkb786",
   "name": "Abdul Basit",
   "education": "Law student",
-  "location": "Pakistan",
+  "focus": "App developer",
   "bio": "I build Android apps, server tools and desktop software.",
   "skills": ["Python", "Java", "TypeScript", "Linux", "Git"],
   "projects": {

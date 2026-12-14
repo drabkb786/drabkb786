@@ -6,11 +6,11 @@ import datetime as dt
 import html
 from html.parser import HTMLParser
 import json
+import math
 import os
 from pathlib import Path
 import re
 import tempfile
-import math
 import textwrap
 import urllib.parse
 import urllib.request
@@ -237,7 +237,7 @@ def hero(profile, mobile=False):
     parts += [f'<g transform="translate({x} {28 if mobile else 42})"><path d="M0 25 12 0h6L6 25zm10 0L21 0h8q11 1 6 12 6 13-8 13zm9-5h8q6 0 3-5h-8zm5-10h5q6-5-2-5h-1z" fill="{GOLD}" fill-rule="evenodd"/></g>',
               text(x+49, 46 if mobile else 61, "@"+profile["username"].upper(), 14, GOLD, 700, MONO),
               text(x-2, 120 if mobile else 156, profile["name"], 48 if mobile else 78, WHITE, 700, 'letter-spacing="-2.5"'),
-              text(x, 160 if mobile else 201, profile["education"]+"   /   "+profile["location"], 19 if mobile else 22, GOLD, 500)]
+              text(x, 160 if mobile else 201, profile["education"]+"   /   "+profile["focus"], 19 if mobile else 22, GOLD, 500)]
     for i,line in enumerate(textwrap.wrap(profile["bio"], 43 if mobile else 62)):
         parts.append(text(x, (206 if mobile else 247) + 25*i, line, 18 if mobile else 19, MUTED))
     return svg(w, h, profile["name"]+" · "+profile["bio"], parts, defs, "#0e0f13")
@@ -348,7 +348,7 @@ def build(profile, snapshot, data):
     if snapshot["username"] != user:
         raise ValueError("Wrong contribution owner")
     url = f"https://github.com/{user}"
-    title = profile["name"]+" · "+profile["education"]+" / "+profile["location"]+". "+profile["bio"]
+    title = profile["name"]+" · "+profile["education"]+" / "+profile["focus"]+". "+profile["bio"]
     counts = " · ".join(f'{data[key]} {key}' for key in ("public", "private", "blocked", "total"))
     blocks = [picture("hero", title), picture("repository-overview", counts),
               f'<p align="center"><a href="{url}?tab=repositories">Repositories</a> &nbsp; · &nbsp; '

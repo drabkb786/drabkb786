@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg"><img width="100%" src="./assets/hero.svg" alt="Abdul Basit · Law student / Pakistan. I build Android apps, server tools and desktop software."></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg"><img width="100%" src="./assets/hero.svg" alt="Abdul Basit · Law student / App developer. I build Android apps, server tools and desktop software."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="./assets/repository-overview-mobile.svg"><img width="100%" src="./assets/repository-overview.svg" alt="9 public · 47 private · 12 blocked · 68 total"></picture>
 
