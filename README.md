@@ -26,7 +26,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="2932 contributions · 110 active days · 13 longest streak"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-18"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-19"></picture>
 
 <details><summary>How the numbers work</summary>
 
