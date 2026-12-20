@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="178" viewBox="0 0 460 178" role="img" aria-label="9 public · 47 private · 12 blocked · 68 total">
-<title>9 public · 47 private · 12 blocked · 68 total</title><defs><clipPath id="box"><rect width="460" height="178" rx="18"/></clipPath></defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="178" viewBox="0 0 460 178" role="img" aria-label="8 public · 47 private · 12 blocked · 67 total">
+<title>8 public · 47 private · 12 blocked · 67 total</title><defs><clipPath id="box"><rect width="460" height="178" rx="18"/></clipPath></defs>
 <g clip-path="url(#box)" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="460" height="178" rx="0" fill="#111218" />
 <path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4h13M9 3v7l2-2 2 2V3" transform="translate(26 31) scale(1.15)" fill="none" stroke="#7cdec5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="73" y="36" fill="#b1b4c2" font-size="14" font-weight="600" font-family="Consolas, Liberation Mono, monospace" letter-spacing="1.4">PUBLIC</text>
-<text x="72" y="71" fill="#faf8f3" font-size="32" font-weight="700" >9</text>
+<text x="72" y="71" fill="#faf8f3" font-size="32" font-weight="700" >8</text>
 <rect x="230" y="14" width="1" height="62" rx="0" fill="#303039" />
 <path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3" transform="translate(256 31) scale(1.15)" fill="none" stroke="#b8abff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="303" y="36" fill="#b1b4c2" font-size="14" font-weight="600" font-family="Consolas, Liberation Mono, monospace" letter-spacing="1.4">PRIVATE</text>
@@ -15,5 +15,5 @@
 <rect x="230" y="103" width="1" height="62" rx="0" fill="#303039" />
 <path d="M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5" transform="translate(256 120) scale(1.15)" fill="none" stroke="#f4c577" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="303" y="125" fill="#b1b4c2" font-size="14" font-weight="600" font-family="Consolas, Liberation Mono, monospace" letter-spacing="1.4">TOTAL</text>
-<text x="302" y="160" fill="#faf8f3" font-size="32" font-weight="700" >68</text>
+<text x="302" y="160" fill="#faf8f3" font-size="32" font-weight="700" >67</text>
 <rect x="17" y="89" width="426" height="1" rx="0" fill="#303039" /><rect x="0.5" y="0.5" width="459" height="177" rx="18" fill="none" stroke="#303039" stroke-width="1" /></g></svg>

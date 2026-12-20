@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="470" height="165" viewBox="0 0 470 165" role="img" aria-label="Noway Shot Studio. Record and edit video on Windows.">
-<title>Noway Shot Studio. Record and edit video on Windows.</title><defs><clipPath id="box"><rect width="470" height="165" rx="18"/></clipPath><radialGradient id="light"><stop stop-color="#c2a3ff" stop-opacity=".14"/><stop offset="1" stop-color="#c2a3ff" stop-opacity="0"/></radialGradient></defs>
-<g clip-path="url(#box)" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="470" height="165" rx="0" fill="#111218" />
-<circle cx="34" cy="0" r="282.0" fill="url(#light)"/>
-<path d="M3 5h12v14H3zM15 10l6-4v12l-6-4M7 9l4 3-4 3z" transform="translate(20 21) scale(1.1)" fill="none" stroke="#c2a3ff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M5 19 19 5M6 5h13v13" transform="translate(425 22) scale(0.87)" fill="none" stroke="#b1b4c2" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="60" y="41" fill="#c2a3ff" font-size="13" font-weight="600" font-family="Consolas, Liberation Mono, monospace" letter-spacing="1.4">JAVASCRIPT</text>
-<text x="21" y="88" fill="#faf8f3" font-size="25" font-weight="700" letter-spacing="-.6">Noway Shot Studio</text>
-<text x="22" y="120" fill="#b1b4c2" font-size="16" font-weight="400" >Record and edit video on Windows.</text><rect x="0.5" y="0.5" width="469" height="164" rx="18" fill="none" stroke="#303039" stroke-width="1" /></g></svg>
