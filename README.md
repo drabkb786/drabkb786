@@ -23,7 +23,7 @@
 
 <h2>Contributions</h2>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="2958 contributions · 111 active days · 13 longest streak"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="2972 contributions · 111 active days · 13 longest streak"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-20"></picture>
 
