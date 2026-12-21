@@ -1,6 +1,6 @@
 <picture><source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg"><img width="100%" src="./assets/hero.svg" alt="Abdul Basit · Law student / App developer. I build Android apps, server tools and desktop software."></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/repository-overview-mobile.svg"><img width="100%" src="./assets/repository-overview.svg" alt="8 public · 47 private · 12 blocked · 67 total"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/repository-overview-mobile.svg"><img width="100%" src="./assets/repository-overview.svg" alt="8 public · 48 private · 12 blocked · 68 total"></picture>
 
 <p align="center"><a href="https://github.com/drabkb786?tab=repositories">Repositories</a> &nbsp; · &nbsp; <a href="https://github.com/drabkb786/drabkb786">Profile source</a> &nbsp; · &nbsp; <a href="https://github.com/drabkb786/drabkb786/actions/workflows/update-profile.yml">Refresh history</a></p>
 
@@ -23,12 +23,12 @@
 
 <h2>Contributions</h2>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="2972 contributions · 111 active days · 13 longest streak"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="2962 contributions · 111 active days · 13 longest streak"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-20"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-21"></picture>
 
 <details><summary>How the numbers work</summary>
 
-<p>The public count includes the 7 projects above and this profile repository. GitHub blocks access to the repositories counted as blocked. Only the number of private repositories is shown. Private count verified on 2026-12-14. <a href="https://github.com/drabkb786/drabkb786/blob/main/SETUP.md">Refresh details</a></p>
+<p>The public count includes the 7 projects above and this profile repository. GitHub blocks access to the repositories counted as blocked. Only the number of private repositories is shown. Private count verified on 2026-12-21. <a href="https://github.com/drabkb786/drabkb786/blob/main/SETUP.md">Refresh details</a></p>
 
 </details>
