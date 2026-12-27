@@ -1,9 +1,9 @@
 {
   "public": 8,
   "blocked": 12,
-  "private": 48,
-  "total": 68,
-  "verified_on": "2026-12-21",
+  "private": 49,
+  "total": 69,
+  "verified_on": "2026-12-27",
   "projects": [
     {
       "name": "Esim-loop-end",
