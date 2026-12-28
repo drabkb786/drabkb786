@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg"><img width="100%" src="./assets/hero.svg" alt="Abdul Basit · Law student / App developer. I build Android apps, server tools and desktop software."></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg"><img width="100%" src="./assets/hero.svg" alt="Abdul Basit · Law student / App developer. I build Android apps, desktop software, AI-powered tools and server automation."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="./assets/repository-overview-mobile.svg"><img width="100%" src="./assets/repository-overview.svg" alt="8 public · 49 private · 12 blocked · 69 total"></picture>
 
@@ -23,7 +23,7 @@
 
 <h2>Contributions</h2>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="3008 contributions · 114 active days · 13 longest streak"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="3015 contributions · 114 active days · 13 longest streak"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-28"></picture>
 
