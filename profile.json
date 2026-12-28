@@ -3,7 +3,7 @@
   "name": "Abdul Basit",
   "education": "Law student",
   "focus": "App developer",
-  "bio": "I build Android apps, server tools and desktop software.",
+  "bio": "I build Android apps, desktop software, AI-powered tools and server automation.",
   "skills": ["Python", "Java", "TypeScript", "Linux", "Git"],
   "projects": {
     "Esim-loop-end": ["Esim Loop End", "A Python proxy with automatic tunnel recovery.", "signal", "#6ce4d7"],
