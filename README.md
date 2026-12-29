@@ -23,12 +23,12 @@
 
 <h2>Contributions</h2>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="3015 contributions · 114 active days · 13 longest streak"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg"><img width="100%" src="./assets/activity.svg" alt="3016 contributions · 115 active days · 13 longest streak"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-28"></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/calendar-mobile.svg"><img width="100%" src="./assets/calendar.svg" alt="GitHub contribution calendar through 2026-12-29"></picture>
 
 <details><summary>How the numbers work</summary>
 
-<p>The public count includes the 7 projects above and this profile repository. GitHub blocks access to the repositories counted as blocked. Only the number of private repositories is shown. Private count verified on 2026-12-27. <a href="https://github.com/drabkb786/drabkb786/blob/main/SETUP.md">Refresh details</a></p>
+<p>The public count includes the 7 projects above and this profile repository. GitHub blocks access to the repositories counted as blocked. Only the number of private repositories is shown. Private count verified on 2026-12-29. <a href="https://github.com/drabkb786/drabkb786/blob/main/SETUP.md">Refresh details</a></p>
 
 </details>
